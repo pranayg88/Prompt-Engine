@@ -1,6 +1,6 @@
   <script lang="ts">
   import { assemblePrompt25Z, type PGF25ZInput, type PGF25ZOutput } from "$lib/pgf25z";
-
+  
   let input: PGF25ZInput = {
     task: "",
     context: "",
