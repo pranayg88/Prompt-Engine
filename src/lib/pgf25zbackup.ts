@@ -11,7 +11,7 @@ export interface PGF25ZInput {
   length?: string | null;
   role?: string | null;
   domain?: string | null;
-  reasoning_mode?: 'stepwise' | 'zero-shot' | 'few-shot' | 'simulation' | null;
+  reasoning_mode?: 'chain-of-thought' | 'stepwise' | 'zero-shot' | 'few-shot' | 'simulation' | null;
   examples_few_shot?: { input: string; output: string; notes?: string | null }[];
   knowledge_inputs?: string[];
   directional_focus?: string | null;
@@ -22,6 +22,9 @@ export interface PGF25ZInput {
   need_self_refine?: 'off' | 'on' | 'auto';
   language?: string | null;
   notes?: string | null;
+    audit_features?: string;
+  examples_text?: string;
+
 }
 
 export interface PGF25ZOutput {
@@ -50,8 +53,8 @@ export function assemblePrompt25Z(input: PGF25ZInput): PGF25ZOutput {
     const goal = input.goal ? ` Purpose: ${input.goal}.` : '';
     const audience = input.audience ? input.audience : 'a general audience';
     promptParts.push(
-      `You are ${role} working on: ${input.task}.${goal}\nWrite for ${audience}.`
     );
+    `You are ${role} working on: ${input.task}.${goal}\nWrite for ${audience}.`
     lessons.push(1, 6);
     sections.push('intent');
   }

@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "priming": "Build the initial prompt. Use basic Task fields or expand ‘More Options’ for full control (context, style, tone, format, etc.).",
+    "primed": "Work on prompts after the first draft: generate variations, simulate systems, analyze information, or audit outputs.",
+    "extras": "Reserved for upcoming tools like templates, batch operations, or integrations."
+  },
+
+  "priming": {
+    "fields": {
+      "action": "Verb defining what to do — e.g., Write, Summarize, Analyze.",
+      "content_type": "Type of output — e.g., report, article, table.",
+      "topic": "Subject or theme to work on.",
+      "task": "Combined sentence defining the task in full.",
+      "context": "Background or scenario for the task.",
+      "goal": "Intended outcome of this prompt.",
+      "audience": "Intended reader or consumer of the output.",
+      "style": "Structural/writing style — Formal, Narrative, Analytical, etc.",
+      "tone": "Emotional tone — Confident, Calm, Playful, Serious.",
+      "length": "Expected size or limit (e.g., 150 words, 3 bullets).",
+      "format": "Output structure (e.g., Report, Plan, List).",
+      "role": "Persona/expertise to adopt.",
+      "domain": "Industry or subject context.",
+      "directional_focus": "Specific focus — efficiency, accuracy, creativity.",
+      "temperature": "Creativity control: 0.1 = precise → 0.9 = divergent.",
+      "reasoning_mode": "Reasoning approach: Chain-of-Thought, Few-Shot, Zero-Shot.",
+      "methods": "Steps used for Chain-of-Thought reasoning.",
+      "examples_few_shot": "Few-Shot examples learned from patterns."
+    }
+  },
+
+  "primed": {
+    "sections": {
+      "variations": "Generate alternate prompt versions — simple or detailed.",
+      "simulation": "Build a system of modules for step-wise reasoning.",
+      "analysis": "Create or integrate insights from multiple files.",
+      "audit": "Evaluate or refine results: Auto-Critique, Auto-Refine, Confidence."
+    },
+
+    "variations": {
+      "fields": {
+        "variationTask": "Describe the task to produce variations for.",
+        "variationMode": "Choose Simple for quick count or Detailed for fine-grained control.",
+        "variationCount": "Number of simple variations to generate.",
+        "variationTone": "Tone for each variation (used in Detailed mode).",
+        "variationLength": "Length constraint (e.g., 150 words) for Detailed mode.",
+        "variationTemperature": "Controls creativity: lower = precise, higher = diverse."
+      }
+    },
+
+    "simulation": {
+      "fields": {
+        "systemInput": "Describe the system or process to simulate — e.g., chatbot, scoring engine.",
+        "moduleName": "Name of a component or module to include — e.g., Parser, Analyzer, Evaluator."
+      }
+    },
+
+    "analysis": {
+      "fields": {
+        "analysisMode": "Choose Knowledge Generation (derive insights) or Integration (merge multiple files).",
+        "analysisContext": "Context or scope of analysis — optional.",
+        "analysisTarget": "Define what insight or knowledge should be generated.",
+        "analysisPatterns": "Patterns or analytical methods — e.g., Trend Analysis, SWOT.",
+        "integrationFileName": "List filenames (with extensions) to include for integration.",
+        "integrationModuleName": "Modules or topics to process inside Integration.",
+        "numberOfInsights": "How many key insights should the analysis return."
+      }
+    },
+
+    "audit": {
+      "toggles": "Enable one or more: Auto-Critique, Auto-Refine, or Confidence.",
+      "autoCritique": {
+        "output": "Which part of the output to critique.",
+        "type": "Kind of critique — Logical, Structural, Emotional, Factual.",
+        "goal": "Result desired from the critique."
+      },
+      "autoRefine": {
+        "initial": "Initial output text to refine.",
+        "type": "Type of refinement — Grammar, Logic, Structure.",
+        "result": "Expected refined result."
+      },
+      "confidence": "Confidence mode toggle — no extra fields required."
+    }
+  },
+
+  "advancedPrompting": {
+    "modes": {
+      "chain-of-thought": "Stepwise reasoning — add methods one by one.",
+      "few-shot": "Learn structure or tone from provided examples.",
+      "zero-shot": "Model infers steps automatically."
+    }
+  },
+
+  "output": {
+    "panel": "Section that shows, copies, or resets generated prompts.",
+    "generate": "Builds the final prompt from current inputs.",
+    "reset": "Clears all fields on the active tab."
+  }
+}
