@@ -298,7 +298,7 @@
     alert("Prompt copied!");
   }
 function generatePrompt() {
-  /* -------- Priming-only Few-Shot requirement -------- */
+  // Priming-only Few-Shot requirement
   if (
     activeTab === "priming" &&
     activeReasoningModes.includes("few-shot") &&
@@ -308,63 +308,60 @@ function generatePrompt() {
     return;
   }
 
-  /* -------- Build primedMode payload when in Primed -------- */
+  // Build primed payload when inside Primed tab
   let primedMode: any = null;
 
   if (activeTab === "primed") {
     if (activePrimedSection === "variations") {
       primedMode = {
         type: "variations",
-        variationMode,
-        variationTask,
-        variationCount,
-        variationTemperature,
-        variationTone,
-        variationLength
+        variationMode,          // "simple" | "detailed"
+        variationTask,          // string (optional task)
+        variationCount,         // number
+        variationTemperature,   // number
+        variationTone,          // maps to [Style]
+        variationLength         // maps to [Word Limit]
       };
     }
 
     if (activePrimedSection === "simulation") {
       primedMode = {
         type: "simulation",
-        systemInput,
-        modules
+        systemInput,            // string (optional)
+        modules                 // string[]
       };
     }
 
     if (activePrimedSection === "analysis") {
       primedMode = {
         type: "analysis",
-        analysisMode,
+        analysisMode,           // "generation" | "integration"
         analysisContext,
-        analysisTarget,
-        analysisPatterns,
-        integrationFiles,
-        integrationModules,
-        numberOfInsights
+        analysisTarget,         // [What to generate]
+        analysisPatterns,       // [Patterns and Methods]
+        integrationFiles,       // sources array
+        integrationModules,     // modules array
+        numberOfInsights        // number
       };
     }
 
     if (activePrimedSection === "audit") {
       primedMode = {
         type: "audit",
-        selectedAuditOptions,
-        critiqueOutput,
-        critiqueType,
-        critiqueGoal,
-        refineInitial,
-        refineType,
-        refineOutput
+        selectedAuditOptions,   // ["Auto-Critique","Auto-Refine","Confidence"]
+        critiqueOutput, critiqueType, critiqueGoal,
+        refineInitial, refineType, refineOutput
       };
     }
   }
 
-  /* -------- Sync Priming fields & pass Primed payload -------- */
-  input.task = showAdvancedFields ? taskInput.trim() : "";  // unified task only when More Options open
-  (input as any).methods = methods;                         // CoT steps (if any)
-  (input as any).primedMode = primedMode;                   // Primed payload for core
+  // Sync Priming fields & pass add-ons
+  input.task = showAdvancedFields ? taskInput.trim() : "";
+  (input as any).methods = methods;                          // CoT steps
+  (input as any).activeReasoningModes = activeReasoningModes; // CoT/FewShot/ZeroShot selection
+  (input as any).primedMode = primedMode;                     // Primed payload
 
-  /* -------- Generate -------- */
+  // Generate
   output = assemblePrompt25Z(input);
   generated = true;
 
@@ -374,6 +371,7 @@ function generatePrompt() {
     output = null;
   }, 20000);
 }
+
 
 
 </script>
